@@ -1,93 +1,221 @@
-"""家务账本视角：洗一只锅，吃一碗面，汤底不另开火。
+"""A defence, addressed to the ramen cook who is already frowning.
 
-我把这碗面当成一道减法题来算。深夜厨房里最贵的东西从来不是
-食材，而是步骤——每多一只锅，就多一次洗刷；每多一种要提前
-备好的汤底，就多一次「算了，点外卖吧」。所以这句的骨架只有
-一口锅和一袋速冻饺子：饺子下锅的那一刻，浇头、汤底原料、
-淀粉来源三件事同时开工，不需要谁等谁，也不需要冰箱里恰好
-躺着昨天剩的高汤。
+I know how this looks to you. You have opinions about tare. You
+have, at some point in your life, stood over a pot for six hours
+and felt virtuous about it, and you are now being asked to believe
+that the cloudy water left behind by a bag of frozen dumplings can
+carry a bowl of noodles. Your first instinct -- that this is a
+stunt, a student trick, a recipe written by someone who has never
+tasted a proper shoyu -- is understandable. I am not going to ask
+you to lower your standards. I am going to ask you to look at what
+is actually happening in the pot, because the mechanism here is not
+a shortcut around ramen technique. It is ramen technique, arrived
+at from the freezer aisle.
 
-账本里最划算的一行是饺子水。平时它被倒掉，等于把已经付过
-的燃气费和面皮淀粉一起冲进下水道；留下来，它就是一锅免费
-的乳化剂——浑浊不是脏，是悬浮的淀粉颗粒能把油滴裹住、摊
-匀，让酱油的咸、辣椒脆的香、芝麻油的润挂在汤里而不是浮在
-表面结成油花。换句话说，浓稠感不是靠熬出来的，是煮饺子时
-顺手白捡的。判断它成没成也不用尝：搅打后汤面发亮、油星散
-开不再聚拢，就是淀粉把油收编了。
+Start with the broth, because that is where you will object first.
+There is no stock in this bowl, and I will not pretend otherwise.
+What there is, is starch. Six dumpling wrappers simmering for six
+minutes shed starch into half a litre of water until it turns
+opalescent and faintly viscous -- the same suspension you get from
+pasta water, the same principle that lets a ladle of noodle water
+pull a pan sauce together. When I whisk soy, chili crisp and
+sesame oil into that liquid, I am not seasoning water and hoping.
+The suspended starch coats the oil droplets and holds them apart,
+so instead of a slick of red oil pooling at the edges of the bowl,
+you get a single glossy phase: fat distributed through every
+spoonful, carrying chili and sesame with it, clinging to the
+noodles instead of sliding off them. "Till glossy" is in the line
+because gloss is the visible signature of that emulsion forming.
+It is a test you can run with your eyes, mid-whisk, without a
+thermometer or a refractometer. If the surface still breaks into
+separate oil beads, keep whisking. When it shines as one surface,
+the broth exists. That is not a metaphor. It is the whole recipe.
 
-煎底那一分钟是整张账单里唯一「奢侈」的开销，我留下了它，
-因为它买的不是味道而是对比：面条软、饺子皮软、汤是液体，
-全碗若只有一种口感，吃到第三口就腻了。焦脆的底面先脆后
-润，咬下去有先后层次。更关键的是它不占额外时间——面下锅
-的两分钟里正好煎，平行作业，不排队。
+Then the dumplings come back, and here is the second thing I will
+defend: the crisped bottom. A bowl built entirely from soft things
+-- soft noodles, soft wrappers, liquid broth -- goes monotonous by
+the fourth mouthful, however well seasoned it is. Real ramen solves
+this with toppings that push back: a sheet of nori, menma with some
+chew, chashu with a seared edge. This bowl has no larder to draw
+on, so it manufactures its contrast from its own topping. One
+minute, bottoms down, turns the dumpling's flat side golden and
+brittle. Set back on the noodles, it begins to drink the broth from
+below while staying crisp on top, so a single bite runs crisp,
+then yielding, then juicy. It is the gyoza pleasure smuggled into a
+noodle bowl, and it costs nothing but a minute that overlaps with
+the noodles cooking anyway. Remove it and the dish still works;
+it just stops being interesting, which for a one-line recipe is
+the same as failing.
 
-下面这段程序同样按减法写：它只负责把定稿原样落盘，不加
-标题、不补换行、不替读者摆盘。句子本身就是成品，代码只是
-信封。
+What I like most, though, is the economy of roles. The dumplings
+are topping, protein and starch source at once. The cooking water
+is broth, emulsifier and noodle medium at once. Nothing in the
+line is decorative, and nothing is asked to do a job it cannot do.
+Frozen dumplings are not a compromise ingredient here; they are
+the load-bearing one. Their wrappers are thick enough to cloud the
+water, their filling is seasoned enough to make the bowl taste
+like dinner rather than a snack, and their uniformity -- the very
+thing a purist holds against them -- is what makes the timings
+reproducible in a stranger's kitchen. A recipe of two hundred
+characters cannot afford ingredients that behave differently every
+time. These behave the same every time. That is a virtue, and I
+will not apologise for building on it.
+
+The comments below walk through every quantity and what breaks
+when it moves, the alternatives I considered and turned away, and
+the reservations I still hold. The code itself does almost
+nothing, on purpose: it writes the line to disk exactly as
+written, because the line is the entry and everything else --
+including this essay -- is commentary.
 """
 
 import os
 
-# 逐个数字过账（每个数都要回答：少了会怎样，多了会怎样）：
+# Every number, cross-examined. A sceptical cook is entitled to ask
+# of each one: why this much, and what goes wrong on either side?
 #
-# * 6 个饺子：这是「浇头成立」的下限。3 个只能算点缀，面皮
-#   析出的淀粉也撑不起一碗汤的稠度；10 个则喧宾夺主，面条
-#   沦为配菜，锅里还会挤到互相粘连、破皮漏馅。6 个刚好让
-#   饺子与面条各占半碗，谁也不给谁打工。
-# * 500ml 水：按一只普通面碗的容量倒推。少于这个量，面条吸
-#   水后汤见底，淀粉浓度过高会糊成浆；多于这个量，淀粉被
-#   稀释，乳化失效，调料也跟着变淡。500ml 是「淀粉够用、
-#   汤够喝」两条线交叉的那一点。
-# * 煮 6 min：速冻饺子从冰芯到全熟的经验值。短了馅心发凉、
-#   面皮淀粉还没充分析出，汤底先天不足；长了皮软烂、煎底
-#   时一碰就破。6 分钟卡在「熟透但皮还有筋骨」的窗口里，
-#   也正好够淀粉把水煮浑。
-# * 1 tbsp 酱油：全碗唯一的咸味来源，必须按汤量给足。一茶
-#   匙只够上色不够调味，吃到一半就会觉得寡淡；两大匙则咸
-#   到盖住饺子馅本身的鲜。1 大匙约 15ml，对 500ml 汤是
-#   经验上不用再尝的比例。
-# * 1 tsp 辣椒脆：它同时是油、是辣、是脆粒，三重身份决定
-#   它只能小剂量。一茶匙足够让汤面泛红、每口带一点焦香碎
-#   屑；翻倍的话辣度压过一切，脆粒泡软后还会让汤发苦。
-# * 1/2 tsp 芝麻油：全句最小的量，也是最容易翻车的一味。
-#   芝麻油的香气穿透力极强，半茶匙是「闻得到但不抢戏」；
-#   一整茶匙下去，整碗只剩芝麻味，饺子是什么馅都吃不出来。
-#   减半不是抠门，是给其他味道留座位。
-# * 70g 面条：市售一小把的量，故意不满格。标准一人份约
-#   100g，但那是「只有面」的算法；这里饺子已占半碗，70g
-#   吃完刚好饱而不撑，汤面比例也维持得住。面再多，汤就
-#   被吸干，乳化好的汤底白忙一场。
-# * 面煮 2 min：细面下锅的窗口。再久面条发胀、汤被吸稠成
-#   糊；太短芯子发硬。而且这 2 分钟是煎底那 1 分钟的「掩护
-#   时间」——面在锅里煮，饺子在旁边煎，两个计时器重叠，
-#   总时长不增加。
-# * 煎底 1 min：只煎一面、只煎一分钟。目的是焦香与脆感，
-#   不是把饺子做成锅贴；煎久了皮硬得像饼干，泡汤也不回
-#   软。1 分钟刚好上色起脆，入汤后慢慢吸汁，脆与润在同一
-#   口里交接。
+# * 6 frozen dumplings. This is the smallest number that reads as
+#   a topping rather than a garnish, and it is also roughly the
+#   smallest number whose wrappers cloud 500ml of water enough to
+#   emulsify. Drop to three and the broth stays thin and the bowl
+#   feels like noodles with an anecdote on top. Push to ten and
+#   the dumplings crowd, stick, and tear, the noodles become the
+#   side dish, and the balance of the bowl tips from ramen-with-
+#   dumplings into dumplings-that-fell-in-soup. Six keeps the two
+#   starches in argument with each other, which is where the
+#   interest is.
+# * 500ml of water. This is one honest bowlful, and it is chosen
+#   against the starch, not just the bowl. Less water and the
+#   noodles drink the broth down to a paste; the emulsion turns
+#   gluey and coats the mouth instead of the noodles. More water
+#   and the same amount of wrapper starch is spread too thin to
+#   hold the oil, so the gloss never forms and the seasoning
+#   dilutes into flavoured water. Half a litre is where "enough
+#   to drink" and "concentrated enough to emulsify" overlap.
+# * 6 minutes for the dumplings. Frozen dumplings need to go from
+#   icy centre to cooked through, and the wrappers need those
+#   minutes to give up their starch. At four minutes the centres
+#   are still cool and the water is barely cloudy -- you would be
+#   seasoning a broth that has not been built yet. At nine, the
+#   wrappers slacken and split, filling leaks, and the bottoms
+#   will not survive crisping. Six is the window where the
+#   dumpling is done and still has the structural pride to be
+#   fried.
+# * Crisping for 1 minute. Long enough for a golden, brittle base
+#   and the Maillard flavour that comes with it; short enough
+#   that the wrapper does not set into a cracker that stays hard
+#   in the broth. Two or three minutes and you have made pot
+#   stickers and then drowned them, which pleases nobody. The
+#   minute is also timed to hide inside the noodles' two minutes,
+#   so the contrast is free in the only currency a weeknight cook
+#   is short of, which is time standing at the stove.
+# * 1 tablespoon of soy sauce. This is the bowl's entire salt
+#   budget and most of its savoury depth, so it is measured
+#   against the full 500ml. A teaspoon colours the broth and then
+#   abandons it; by halfway the bowl tastes washed out. Two
+#   tablespoons and the salt bullies the dumpling filling, which
+#   was seasoned by someone who knew what they were doing. One
+#   tablespoon seasons the liquid while leaving the filling its
+#   own voice.
+# * 1 teaspoon of chili crisp. Note that this ingredient is three
+#   ingredients wearing one coat: oil for the emulsion, chili for
+#   heat, and crisped bits for texture. A teaspoon threads red
+#   oil through the broth and puts a little crunch in most bites.
+#   Double it and the heat takes the microphone, the extra oil
+#   strains what the starch can hold, and the crisped bits, once
+#   sodden, turn bitter. Halve it and you have merely tinted the
+#   soup. The teaspoon is where all three of its jobs get done
+#   without any of them shouting.
+# * 1/2 teaspoon of sesame oil. The smallest quantity in the line
+#   and the easiest to ruin the bowl with. Sesame oil is perfume,
+#   not structure: half a teaspoon lifts the whole bowl's aroma
+#   so the first breath over the steam smells like a ramen shop.
+#   A full teaspoon and every mouthful tastes of sesame first and
+#   dinner second; the dumplings could be filled with anything.
+#   If a cook insists on changing one number, this is the one I
+#   would beg them to leave alone.
+# * 70g of noodles. Deliberately under a standard portion, because
+#   the dumplings are already half the meal. At 100g the noodles
+#   absorb the broth they were meant to swim in, the bowl eats
+#   dry and heavy, and the emulsion you whisked so carefully ends
+#   up as a coating on a mound. At 50g the bowl is a snack that
+#   sends you back to the kitchen. Seventy grams leaves broth in
+#   the bowl at the end, which matters: the last spoonfuls of
+#   glossy, chili-flecked liquid are the cook's reward.
+# * 2 minutes for the noodles. Thin noodles, hot starchy broth,
+#   no margin for daydreaming. A minute longer and they swell,
+#   soften past springiness, and thicken the broth toward sludge
+#   as they shed their own starch on top of the dumplings'. A
+#   minute shorter and the centres stay chalky. Two minutes also
+#   happens to be exactly the stage on which the crisping happens
+#   in parallel, so the timing is doing choreography as well as
+#   cooking.
+# * Scallions, unquantified, on top at the end. They are the one
+#   fresh, raw, green note in a bowl of cooked, brown, rich
+#   things, and their job is aroma and a small sharp bite against
+#   the fat. I refused to give them a number because their right
+#   amount is a matter of hand and taste in a way salt is not, and
+#   because the characters were needed elsewhere. What is not
+#   negotiable is their position: last, raw, on top, so the steam
+#   wilts them only slightly and they stay a contrast rather than
+#   dissolving into the broth.
 #
-# 试过或认真想过、最后否决的替代方案：
+# Alternatives I weighed and rejected, and why:
 #
-# * 加蛋（溏心蛋或蛋花）：否决。溏心蛋要另起一锅、另计一
-#   次时，违背一锅到底；蛋花直接打进汤里会和淀粉抢戏，
-#   汤变浑浊发腥，乳化的光泽也看不见了。一碗面不需要两个
-#   主角，饺子已经是蛋白质担当。
-# * 加醋（黑醋或米醋几滴）：否决。醋的酸度极吃个人口味，
-#   写「几滴」等于没写，写死量又必然得罪一半读者；更实际
-#   的是酸会让辣椒脆的香气发尖、芝麻油的圆润被削掉。想加
-#   的人自己加，句子不替他们做决定。
-# * 指定馅料（比如只写猪肉白菜）：否决。淀粉来自面皮，与
-#   馅无关；写死一种馅等于把冰箱里只有鸡肉饺、素饺的人
-#   拒之门外，还白占字符。馅的油脂多少只影响汤的丰腴程度，
-#   不影响方法成立。
-# * 给葱花定量（比如 1 tbsp 葱花）：否决。葱花是收尾的鲜
-#   气，不是结构件；定量会制造虚假的精确感，还挤占调料比
-#   例的字符。抓一把还是捏一撮，读者手里自有分寸，句子只
-#   负责提醒「最后撒」。
-# * 预热碗（热水烫碗再盛面）：否决。道理没错，热碗能让汤
-#   凉得慢些，但它多一道工序、多一壶热水，与「少洗一只
-#   锅」的账本逻辑相悖；而且 200 字符里它的收益排在最末，
-#   砍掉不影响任何一口的味道，只影响最后一口的温度。
+# * A stock cube or instant dashi in the water. Tempting, because
+#   it answers the "no real broth" objection head-on. Rejected
+#   because it answers it too well: the cube's salt and MSG flatten
+#   the soy-chili-sesame balance the quantities are tuned for, and
+#   the bowl starts tasting like every instant noodle you have
+#   ever had. The starch broth is plainer and more itself.
+# * Miso instead of soy. Miso would thicken and enrich, and on a
+#   cold night I understand the impulse. But miso needs to be
+#   dissolved gently and never boiled hard, it clouds the gloss
+#   the recipe uses as its doneness cue, and its fermented depth
+#   fights the chili crisp rather than framing it. It also turns
+#   a store-cupboard recipe into a shopping list.
+# * An egg, soft-boiled or ribboned into the broth. A jammy egg is
+#   ramen's favourite jewel, but it demands a second pot, a second
+#   timer, and a peeling session, all to add richness to a bowl
+#   whose dumplings already supply protein and fat. Egg ribbons
+#   are worse: they shred through the emulsion and turn the glossy
+#   surface murky. The bowl has a topping. It is dumplings.
+# * A splash of black vinegar at the end. I went back and forth on
+#   this one longest, because acidity is genuinely the flavour the
+#   bowl lacks. Rejected on precision grounds: vinegar is the most
+#   taste-dependent quantity in cooking, and any amount I printed
+#   would be wrong for half the people who followed it, while
+#   "a splash" in a recipe that otherwise counts half-teaspoons
+#   would be an abdication. Cooks who want it know where their
+#   vinegar lives.
+# * Cooking the noodles in fresh water, separately, like a proper
+#   ramen shop. This is the purist's strongest card and I concede
+#   the principle: noodle water can taste of alkali and dull a
+#   delicate broth. But this broth is not delicate, it is built
+#   from starch in the first place, and the noodles finishing in
+#   it drink the seasoning as they cook. Separate water would cost
+#   a second pot and the dish's whole one-pot argument, to protect
+#   a subtlety this bowl never claimed.
+# * Fresh or homemade dumplings instead of frozen. Better dumplings
+#   make a better bowl in almost any other recipe. Here their
+#   delicacy works against the method: thin fresh wrappers shed
+#   less starch, tear when crisped after boiling, and cook on
+#   timings that vary by maker. The recipe's reproducibility rests
+#   on the frozen dumpling's industrial consistency. Upgrading the
+#   ingredient downgrades the dish, which still surprises me.
+# * Butter, corn, or a knob of lard for richness. All three appear
+#   in regional ramen and all three would push this bowl from
+#   glossy to greasy. The emulsion can hold the chili crisp's oil
+#   and the sesame oil; it cannot hold a second fat arriving with
+#   its own agenda. Richness here is rationed by what the starch
+#   can carry, and the ration is already spent.
+# * Specifying the dumpling filling. Pork and chive would be my
+#   own choice, but the method runs on the wrapper, not the
+#   filling, and printing a filling would exile everyone whose
+#   freezer holds chicken, prawn, or vegetable dumplings -- and
+#   spend characters doing it. The line trusts the cook's freezer.
+#   A one-line recipe that only works for one shopping basket is a
+#   worse recipe, however good the basket.
 ENTRY = (
     "Boil 6 frozen dumplings in 500ml 6 min, out, crisp bottoms 1 min; "
     "whisk 1 tbsp soy+1 tsp chili crisp+1/2 tsp sesame oil into starchy "
@@ -96,30 +224,34 @@ ENTRY = (
 
 
 def output_file_path():
-    """算出成品文件的落点。
+    """Work out where the finished line should be delivered.
 
-    运行环境若通过 ``MAKEFUN_OUTPUT_DIR`` 指定了目录就听它的；
-    没指定时退回约定的 ``/output``。不猜源码旁边的路径——
-    成品该去哪由收集方说了算，程序不自作主张。
+    If the runner names a directory through ``MAKEFUN_OUTPUT_DIR``,
+    that instruction wins; otherwise the line goes to the agreed
+    ``/output``. The program does not improvise a location beside
+    its own source file, because where the entry is collected from
+    is the collector's decision, not the recipe's.
     """
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return os.path.join(out_dir, "entry.txt")
 
 
 def main():
-    # 目标目录不存在就先建出来，免得因为少了个文件夹，
-    # 把一句合格的定稿误判成失败。
+    # Create the destination directory if it is missing, so that a
+    # perfectly good line is never failed by an absent folder.
     target = output_file_path()
     os.makedirs(os.path.dirname(target), exist_ok=True)
 
-    # 落盘前只验两件事：必须单行、必须不超过 200 字符。
-    # 这是赛制硬线，宁可在写入前报错，也不要交出一份
-    # 看着完整、实则违规的成品。
+    # Check the two hard rules before writing anything: the entry
+    # must be a single line, and it must fit within 200 characters.
+    # Better to fail loudly here than to hand over a file that
+    # looks complete and quietly breaks the terms.
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
     assert 0 < len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, limit is 200"
 
-    # 原样写入，一个字符不添。尤其不补尾部换行——文件里
-    # 只能有这句话本身，多出的空白都可能被误读为内容。
+    # Write the line exactly as it stands -- no title, no framing,
+    # and above all no trailing newline. The file should contain
+    # the recipe and nothing that could be mistaken for part of it.
     with open(target, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
@@ -128,15 +260,26 @@ if __name__ == "__main__":
     main()
 
 
-# 保留意见（写在最后，不打算改，但要说清）：
-# 这句最大的软肋是它对饺子品质的依赖被藏起来了。面皮太薄、
-# 馅太寡淡的廉价饺子，煮出的水淀粉不足、鲜味也无从谈起，
-# 整碗会直接塌成「酱油辣椒水煮面配六个面疙瘩」。句子里没
-# 有字符去提醒读者挑一袋皮厚馅足的饺子，这是 200 字符逼出
-# 的沉默。其次，「till glossy」把判断标准交给眼睛，对没见
-# 过乳化汤面的人可能太抽象——他们不知道亮到什么程度算数。
-# 我接受这两个代价，因为补上任何一句解释都要从数字或步骤
-# 里抠字符，而数字与步骤正是这句能被照着做出来的原因。真
-# 要动刀，我会先牺牲葱花那几个字符，而不是动煎底或乳化
-# 的提示：前者只是锦上添花，后两者是这碗面区别于普通煮面
-# 的全部理由。
+# My honest reservations, kept where I can see them:
+# First, the recipe silently depends on the dumplings being decent.
+# A bag of thin-skinned, sparsely filled dumplings sheds too little
+# starch to emulsify and brings too little seasoning to carry its
+# half of the bowl, and the whole construction sags into spicy soy
+# water with noodles in it. The line has no characters to spare for
+# "buy the good bag," so it trusts the cook, and some cooks will be
+# let down by their freezer rather than by the method. Second,
+# "till glossy" asks the cook to recognise an emulsion by eye. I
+# believe the cue is real and learnable -- the surface visibly
+# changes from beaded oil to a single shine -- but a first-timer
+# has no reference for how glossy is glossy enough, and under-
+# whisking is the likeliest way this bowl disappoints. Third, and
+# most plainly: this is not ramen in the sense a ramen cook means
+# it. There is no tare, no aroma oil made for the purpose, no broth
+# with a history. It is a bowl of noodles that borrows ramen's
+# pleasures -- gloss, spring, contrast, steam -- and earns them by
+# different means. I have made my peace with that, and I would
+# rather defend it as an honest weeknight bowl than dress it in
+# credentials it does not hold. If I were ever forced to cut, I
+# would surrender the scallions before touching the crisping or
+# the gloss, because those two are the difference between this
+# recipe and merely boiling things in the same water.
