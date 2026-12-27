@@ -1,91 +1,93 @@
-"""Editor's notes on a bowl assembled from a freezer staple.
+"""家务账本视角：洗一只锅，吃一碗面，汤底不另开火。
 
-I treated the 200-character limit as a shopping constraint before a
-writing one. A recipe that begins by assuming homemade stock, dashi,
-or a long-simmered pork broth may read beautifully, yet it asks the
-cook to have done the hard part yesterday. The interesting problem
-is the opposite: what is already in an ordinary kitchen, and can it
-supply the soup, the topping, and the surprise without a special
-trip to the store?
+我把这碗面当成一道减法题来算。深夜厨房里最贵的东西从来不是
+食材，而是步骤——每多一只锅，就多一次洗刷；每多一种要提前
+备好的汤底，就多一次「算了，点外卖吧」。所以这句的骨架只有
+一口锅和一袋速冻饺子：饺子下锅的那一刻，浇头、汤底原料、
+淀粉来源三件事同时开工，不需要谁等谁，也不需要冰箱里恰好
+躺着昨天剩的高汤。
 
-Frozen dumplings turned out to be the answer because their cooking
-liquid is normally poured down the sink. While the wrappers heat,
-they release starch; a little fat and seasoning from the filling
-also finds its way into the water. That cloudy liquid already has
-body, so it needs seasoning rather than replacement. Soy supplies
-the savoury base, chili crisp brings heat plus toasted aromatics,
-and a restrained amount of sesame oil perfumes the bowl. Whisking
-them into hot, starchy water disperses the oils through the broth.
-The resulting sheen is useful feedback: if the surface still looks
-like separate droplets, the mixture has not come together.
+账本里最划算的一行是饺子水。平时它被倒掉，等于把已经付过
+的燃气费和面皮淀粉一起冲进下水道；留下来，它就是一锅免费
+的乳化剂——浑浊不是脏，是悬浮的淀粉颗粒能把油滴裹住、摊
+匀，让酱油的咸、辣椒脆的香、芝麻油的润挂在汤里而不是浮在
+表面结成油花。换句话说，浓稠感不是靠熬出来的，是煮饺子时
+顺手白捡的。判断它成没成也不用尝：搅打后汤面发亮、油星散
+开不再聚拢，就是淀粉把油收编了。
 
-The dumplings then get a second, contrasting treatment. If they
-returned to the bowl exactly as they left the water, every bite
-would be tender in the same way. A minute spent browning their
-bases introduces a crisp edge that gradually relaxes once it meets
-the broth. It also fits the schedule instead of extending it: that
-minute overlaps the short noodle-cooking window. No separate garnish
-has to be invented, because the ingredient that flavoured the soup
-becomes the topping.
+煎底那一分钟是整张账单里唯一「奢侈」的开销，我留下了它，
+因为它买的不是味道而是对比：面条软、饺子皮软、汤是液体，
+全碗若只有一种口感，吃到第三口就腻了。焦脆的底面先脆后
+润，咬下去有先后层次。更关键的是它不占额外时间——面下锅
+的两分钟里正好煎，平行作业，不排队。
 
-This program intentionally does almost nothing beyond protecting
-the finished sentence. It writes the line once, with no decoration,
-so the submitted artefact is the recipe itself rather than a
-presentation around it.
+下面这段程序同样按减法写：它只负责把定稿原样落盘，不加
+标题、不补换行、不替读者摆盘。句子本身就是成品，代码只是
+信封。
 """
 
 import os
 
-# Editorial choices embedded in the line:
+# 逐个数字过账（每个数都要回答：少了会怎样，多了会怎样）：
 #
-# * Six dumplings are both a generous topping and enough wrapper
-#   surface to cloud 500ml of water. Fewer would make the broth feel
-#   thin; many more would turn the noodles into a side dish. The
-#   500ml volume leaves a proper bowlful after the noodles absorb
-#   some liquid, while keeping the starch concentrated enough to
-#   carry the oils.
-# * Six minutes is written for dumplings cooked from frozen. It is
-#   long enough for the centres to heat and the wrappers to give up
-#   starch, but the recipe does not ask for a rolling, destructive
-#   boil that would split them before they can be browned.
-# * The seasoning ratio is deliberately uneven. A tablespoon of soy
-#   has to season the full bowl. Chili crisp is held to a teaspoon
-#   because it contributes solids and heat as well as oil. Sesame
-#   oil gets only half a teaspoon: at a full teaspoon its aroma
-#   would cover the dumpling flavour the broth was built to retain.
-# * Seventy grams of noodles keeps the proportions honest. This is
-#   not a standard noodle portion with dumplings added as an
-#   afterthought; the dumplings are half the meal. Two minutes suits
-#   the thin noodles most likely to be beside them in a pantry, and
-#   cooking those noodles in the seasoned liquid means they absorb
-#   flavour while contributing a little more starch.
-# * The semicolon separates preparation from assembly. First the
-#   dumplings are cooked and browned; then the broth is seasoned,
-#   the noodles are cooked in it, and everything is reunited. That
-#   order prevents the crisp bases from sitting in soup while the
-#   rest of the bowl is still being made.
+# * 6 个饺子：这是「浇头成立」的下限。3 个只能算点缀，面皮
+#   析出的淀粉也撑不起一碗汤的稠度；10 个则喧宾夺主，面条
+#   沦为配菜，锅里还会挤到互相粘连、破皮漏馅。6 个刚好让
+#   饺子与面条各占半碗，谁也不给谁打工。
+# * 500ml 水：按一只普通面碗的容量倒推。少于这个量，面条吸
+#   水后汤见底，淀粉浓度过高会糊成浆；多于这个量，淀粉被
+#   稀释，乳化失效，调料也跟着变淡。500ml 是「淀粉够用、
+#   汤够喝」两条线交叉的那一点。
+# * 煮 6 min：速冻饺子从冰芯到全熟的经验值。短了馅心发凉、
+#   面皮淀粉还没充分析出，汤底先天不足；长了皮软烂、煎底
+#   时一碰就破。6 分钟卡在「熟透但皮还有筋骨」的窗口里，
+#   也正好够淀粉把水煮浑。
+# * 1 tbsp 酱油：全碗唯一的咸味来源，必须按汤量给足。一茶
+#   匙只够上色不够调味，吃到一半就会觉得寡淡；两大匙则咸
+#   到盖住饺子馅本身的鲜。1 大匙约 15ml，对 500ml 汤是
+#   经验上不用再尝的比例。
+# * 1 tsp 辣椒脆：它同时是油、是辣、是脆粒，三重身份决定
+#   它只能小剂量。一茶匙足够让汤面泛红、每口带一点焦香碎
+#   屑；翻倍的话辣度压过一切，脆粒泡软后还会让汤发苦。
+# * 1/2 tsp 芝麻油：全句最小的量，也是最容易翻车的一味。
+#   芝麻油的香气穿透力极强，半茶匙是「闻得到但不抢戏」；
+#   一整茶匙下去，整碗只剩芝麻味，饺子是什么馅都吃不出来。
+#   减半不是抠门，是给其他味道留座位。
+# * 70g 面条：市售一小把的量，故意不满格。标准一人份约
+#   100g，但那是「只有面」的算法；这里饺子已占半碗，70g
+#   吃完刚好饱而不撑，汤面比例也维持得住。面再多，汤就
+#   被吸干，乳化好的汤底白忙一场。
+# * 面煮 2 min：细面下锅的窗口。再久面条发胀、汤被吸稠成
+#   糊；太短芯子发硬。而且这 2 分钟是煎底那 1 分钟的「掩护
+#   时间」——面在锅里煮，饺子在旁边煎，两个计时器重叠，
+#   总时长不增加。
+# * 煎底 1 min：只煎一面、只煎一分钟。目的是焦香与脆感，
+#   不是把饺子做成锅贴；煎久了皮硬得像饼干，泡汤也不回
+#   软。1 分钟刚好上色起脆，入汤后慢慢吸汁，脆与润在同一
+#   口里交接。
 #
-# What was cut, and why:
+# 试过或认真想过、最后否决的替代方案：
 #
-# * No egg, nori, garlic, vinegar, or stock cube. Each could improve
-#   some other bowl, but each also weakens the central proposition
-#   that one freezer bag can do the work. An egg would need its own
-#   timing, and vinegar would start an argument about balance that
-#   200 characters cannot settle responsibly.
-# * No dumpling filling is specified. Pork, chicken, or vegetable
-#   versions all release starch, and naming one would make the
-#   recipe narrower without making it clearer.
-# * No quantity is given for scallions. They are a fresh garnish,
-#   not a structural ingredient, so the cook's handful is more
-#   useful than a false precision bought with characters needed for
-#   the broth ratio.
-# * The pan and any film of oil for browning are left implicit.
-#   "Crisp bottoms" already tells an experienced cook what action
-#   is required; spelling out the equipment would cost space while
-#   adding little judgement.
-# * There is no instruction to warm the bowl or rest the noodles.
-#   Both are pleasant refinements, but neither changes whether the
-#   broth emulsifies or whether the texture contrast survives.
+# * 加蛋（溏心蛋或蛋花）：否决。溏心蛋要另起一锅、另计一
+#   次时，违背一锅到底；蛋花直接打进汤里会和淀粉抢戏，
+#   汤变浑浊发腥，乳化的光泽也看不见了。一碗面不需要两个
+#   主角，饺子已经是蛋白质担当。
+# * 加醋（黑醋或米醋几滴）：否决。醋的酸度极吃个人口味，
+#   写「几滴」等于没写，写死量又必然得罪一半读者；更实际
+#   的是酸会让辣椒脆的香气发尖、芝麻油的圆润被削掉。想加
+#   的人自己加，句子不替他们做决定。
+# * 指定馅料（比如只写猪肉白菜）：否决。淀粉来自面皮，与
+#   馅无关；写死一种馅等于把冰箱里只有鸡肉饺、素饺的人
+#   拒之门外，还白占字符。馅的油脂多少只影响汤的丰腴程度，
+#   不影响方法成立。
+# * 给葱花定量（比如 1 tbsp 葱花）：否决。葱花是收尾的鲜
+#   气，不是结构件；定量会制造虚假的精确感，还挤占调料比
+#   例的字符。抓一把还是捏一撮，读者手里自有分寸，句子只
+#   负责提醒「最后撒」。
+# * 预热碗（热水烫碗再盛面）：否决。道理没错，热碗能让汤
+#   凉得慢些，但它多一道工序、多一壶热水，与「少洗一只
+#   锅」的账本逻辑相悖；而且 200 字符里它的收益排在最末，
+#   砍掉不影响任何一口的味道，只影响最后一口的温度。
 ENTRY = (
     "Boil 6 frozen dumplings in 500ml 6 min, out, crisp bottoms 1 min; "
     "whisk 1 tbsp soy+1 tsp chili crisp+1/2 tsp sesame oil into starchy "
@@ -94,34 +96,30 @@ ENTRY = (
 
 
 def output_file_path():
-    """Return the path of the file that receives the entry.
+    """算出成品文件的落点。
 
-    The execution environment may choose the destination directory
-    through ``MAKEFUN_OUTPUT_DIR``. If it does not, ``/output`` is
-    the conventional collection point, so the function falls back
-    there rather than guessing a location beside this source file.
+    运行环境若通过 ``MAKEFUN_OUTPUT_DIR`` 指定了目录就听它的；
+    没指定时退回约定的 ``/output``。不猜源码旁边的路径——
+    成品该去哪由收集方说了算，程序不自作主张。
     """
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return os.path.join(out_dir, "entry.txt")
 
 
 def main():
-    # Create the destination directory if the runner has supplied a
-    # path that does not exist yet. This keeps a clerical setup
-    # issue from obscuring whether the entry itself is valid.
+    # 目标目录不存在就先建出来，免得因为少了个文件夹，
+    # 把一句合格的定稿误判成失败。
     target = output_file_path()
     os.makedirs(os.path.dirname(target), exist_ok=True)
 
-    # Check the two properties the format depends on before writing:
-    # the recipe must occupy one line, and it must fit the stated
-    # 200-character ceiling. Failing here is preferable to producing
-    # an artefact that looks complete but breaks the rules.
+    # 落盘前只验两件事：必须单行、必须不超过 200 字符。
+    # 这是赛制硬线，宁可在写入前报错，也不要交出一份
+    # 看着完整、实则违规的成品。
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
     assert 0 < len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, limit is 200"
 
-    # Write the constant exactly as it stands. In particular, do
-    # not append a newline: the file should contain the sentence
-    # and nothing that could be mistaken for part of the entry.
+    # 原样写入，一个字符不添。尤其不补尾部换行——文件里
+    # 只能有这句话本身，多出的空白都可能被误读为内容。
     with open(target, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
@@ -130,12 +128,15 @@ if __name__ == "__main__":
     main()
 
 
-# Final editorial judgement: the line succeeds if a reader can see
-# the whole sequence without needing a separate ingredient list.
-# Its economy comes from reuse rather than omission alone—the
-# dumplings flavour the liquid, leave it so they can brown, and
-# return as the topping. I would protect that chain of reuse before
-# protecting any individual garnish. If characters had to be found
-# in a future revision, the scallions could go first; removing the
-# browning step or the visual cue for the emulsion would leave a
-# serviceable noodle soup, but it would no longer be this recipe.
+# 保留意见（写在最后，不打算改，但要说清）：
+# 这句最大的软肋是它对饺子品质的依赖被藏起来了。面皮太薄、
+# 馅太寡淡的廉价饺子，煮出的水淀粉不足、鲜味也无从谈起，
+# 整碗会直接塌成「酱油辣椒水煮面配六个面疙瘩」。句子里没
+# 有字符去提醒读者挑一袋皮厚馅足的饺子，这是 200 字符逼出
+# 的沉默。其次，「till glossy」把判断标准交给眼睛，对没见
+# 过乳化汤面的人可能太抽象——他们不知道亮到什么程度算数。
+# 我接受这两个代价，因为补上任何一句解释都要从数字或步骤
+# 里抠字符，而数字与步骤正是这句能被照着做出来的原因。真
+# 要动刀，我会先牺牲葱花那几个字符，而不是动煎底或乳化
+# 的提示：前者只是锦上添花，后两者是这碗面区别于普通煮面
+# 的全部理由。

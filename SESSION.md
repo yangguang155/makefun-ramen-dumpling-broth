@@ -1,15 +1,16 @@
 # Session
 
-Prepared during the 2026-12-27 20:18 CST monitor round under
-quality gate v2.3. Two writers produced eight drafts; together with
-three decoys, they were blind-judged by a separate agent. The
-dumpling-water draft placed first among eleven, while the decoys
-placed eighth, tenth, and eleventh. Five mutations of the winner
-were then re-judged blind alongside the original and the strongest
-decoy; the crisp-bottom variant placed first among seven, with the
-decoy fourth. The selected line uses exactly 200 characters.
+2026-12-27 20:18 CST 的 monitor 轮次里备稿，遵循 quality
+gate v2.3。两名写手各交四稿，合计八个方向，混入三篇陪跑
+稿后交由独立 agent 盲评；饺子水汤底那稿在十一篇里排第一，
+三篇陪跑稿分列第八、第十、第十一。随后把胜稿拆出五版变
+体，与原稿和最强的陪跑稿一起再盲评，煎底版在七篇里居首，
+陪跑稿第四。定稿正好 200 字符，一字不多。
 
-A later editorial pass on 2026-12-27 rewrote the explanatory prose
-in `main.py`, `README.md`, and this file. It did not alter the
-entry sentence or the program's output behaviour. The real session
-export is to be attached at submission time.
+其后在 2026-12-27 做了两轮纯文字层面的编辑重写：第一轮
+换掉 `main.py`、`README.md` 与本文件的全部说明表述；第二
+轮（本版）再换视角，从一锅到底的家务账与淀粉水乳化切入，
+逐个数字重新论证，补记加蛋、加醋、指定馅料、葱花定量、
+预热碗五项否决理由，并写明对定稿的保留意见。两轮都未触碰
+定稿句、徽章与程序的输出行为。正式的 session export 在提
+交时附上。
